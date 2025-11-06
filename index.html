@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeteShop - Sistema Inteligente de Gestão de Vendas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div id="logo-container">
+                    <svg width="200" height="60" viewBox="0 0 200 60" id="logo-svg">
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#1E88E5" />
+                                <stop offset="100%" stop-color="#43A047" />
+                            </linearGradient>
+                        </defs>
+                        <text x="20" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="url(#logo-gradient)">TeteShop</text>
+                        <rect x="0" y="45" width="200" height="3" fill="#1E88E5" />
+                    </svg>
+                    <p class="system-description">Sistema Inteligente de Gestão de Vendas e E-commerce</p>
+                </div>
+                <div class="login-form">
+                    <h2>Entrar no Sistema</h2>
+                    <p class="login-info">Escolha o tipo de acesso conforme suas permissões no sistema</p>
+                    
+                    <div class="input-group">
+                        <label for="username">Utilizador:</label>
+                        <input type="text" id="username" placeholder="Digite seu utilizador">
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Senha:</label>
+                        <input type="password" id="password" placeholder="Digite sua senha">
+                    </div>
+                    
+                    <div class="access-info">
+                        <div class="info-item">
+                            <strong>Admin:</strong> Gestão completa do sistema
+                        </div>
+                        <div class="info-item">
+                            <strong>Usuário:</strong> Área de compras e pedidos
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="admin-login" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            Painel Administrativo
+                        </button>
+                        <button id="user-login" class="btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Área do Cliente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Admin -->
+        <div id="admin-panel" class="screen">
+            <header class="panel-header">
+                <div class="header-left">
+                    <div id="admin-logo">
+                        <svg width="150" height="40" viewBox="0 0 150 40">
+                            <text x="10" y="25" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E88E5">TeteShop</text>
+                            <text x="90" y="25" font-family="Arial, sans-serif" font-size="12" fill="#43A047">Admin</text>
+                        </svg>
+                    </div>
+                    <div class="panel-info">
+                        <span class="info-text">Painel de Controlo Completo</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="admin-dashboard" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button id="admin-logout" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16,17 21,12 16,7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="panel-main">
+                <div class="admin-tabs">
+                    <button class="tab-btn" data-tab="dashboard">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button class="tab-btn active" data-tab="products">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                        Produtos
+                    </button>
+                    <button class="tab-btn" data-tab="categories">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        Categorias
+                    </button>
+                    <button class="tab-btn" data-tab="sales">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        Vendas
+                    </button>
+                    <button class="tab-btn" data-tab="promotions">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                        Promoções
+                    </button>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="tab-content" id="dashboard-tab">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                Dashboard de Performance
+                            </h2>
+                            <div class="last-update">
+                                Atualizado em: <span id="last-update-time">--:--:--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-description">
+                            <p>Visão geral completa do desempenho do seu negócio. Acompanhe métricas importantes e tome decisões baseadas em dados em tempo real.</p>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10,9 9,9 8,9"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-products">0</div>
+                                    <div class="stat-label">Total de Produtos</div>
+                                    <div class="stat-description">Produtos cadastrados no catálogo</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-sales">0</div>
+                                    <div class="stat-label">Vendas Totais</div>
+                                    <div class="stat-description">Unidades vendidas no período</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 20v-6M6 20v-6M18 20v-6"></path>
+                                        <path d="M12 4v6M6 4v6M18 4v6"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="total-revenue">0 MZN</div>
+                                    <div class="stat-label">Receita Total</div>
+                                    <div class="stat-description">Faturamento acumulado</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value" id="low-stock">0</div>
+                                    <div class="stat-label">Estoque Baixo</div>
+                                    <div class="stat-description">Produtos com estoque crítico</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="charts-section">
+                            <div class="chart-container">
+                                <h3>Produtos Mais Vendidos</h3>
+                                <p class="chart-description">Ranking dos produtos com maior volume de vendas</p>
+                                <div id="top-products-chart" class="chart"></div>
+                            </div>
+                            <div class="chart-container">
+                                <h3>Vendas por Categoria</h3>
+                                <p class="chart-description">Distribuição de vendas entre categorias de produtos</p>
+                                <div id="sales-by-category-chart" class="chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produtos -->
+                <div class="tab-content active" id="products-tab">
+                    <div class="admin-section">
+                        <div class="section-header">
+                            <div>
+                                <h2>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10,9 9,9 8,9"></polyline>
+                                    </svg>
+                                    Gestão de Produtos
+                                </h2>
+                                <p class="section-subtitle">Cadastre, edite e gerencie todo o seu catálogo de produtos</p>
+                            </div>
+                            <div class="section-actions">
+                                <button id="export-products" class="btn-secondary">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7,10 12,15 17,10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Exportar Catálogo
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="product-form">
+                            <h3>Adicionar Novo Produto</h3>
+                            <p class="form-description">Preencha as informações do produto para adicioná-lo ao catálogo</p>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="product-name">Nome do Produto:</label>
+                                    <input type="text" id="product-name" placeholder="Nome do produto">
+                                    <div class="input-help">Nome claro e descritivo do produto</div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="product-category">Categoria:</label>
+                                    <select id="product-category">
+                                        <option value="">Selecione uma categoria</option>
+                                    </select>
+                                    <div class="input-help">Organize seus produtos por categorias</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="product-price">Preço (MZN):</label>
+                                    <input type="number" id="product-price" placeholder="Preço" min="0" step="0.01">
+                                    <div class="input-help">Preço de venda do produto</div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="product-stock">Estoque:</label>
+                                    <input type="number" id="product-stock" placeholder="Quantidade em estoque" min="0" value="0">
+                                    <div class="input-help">Quantidade disponível para venda</div>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="product-description">Descrição:</label>
+                                <textarea id="product-description" placeholder="Descrição do produto" rows="3"></textarea>
+                                <div class="input-help">Detalhes importantes sobre o produto</div>
+                            </div>
+                            <div class="input-group">
+                                <label for="product-image">Imagem do Produto:</label>
+                                <input type="file" id="product-image" accept="image/*">
+                                <div class="input-help">Imagem que aparecerá no catálogo (JPEG, PNG)</div>
+                                <div id="image-preview" class="image-preview"></div>
+                            </div>
+                            <button id="add-product" class="btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Adicionar ao Catálogo
+                            </button>
+                        </div>
+
+                        <div class="products-list">
+                            <div class="list-header">
+                                <div>
+                                    <h3>Catálogo de Produtos</h3>
+                                    <p class="list-description">Todos os produtos cadastrados no sistema</p>
+                                </div>
+                                <div class="search-box">
+                                    <input type="text" id="product-search" placeholder="Buscar produtos...">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div id="admin-products-container" class="products-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categorias -->
+                <div class="tab-content" id="categories-tab">
+                    <div class="admin-section">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            Gestão de Categorias
+                        </h2>
+                        <p class="section-description">Organize seus produtos em categorias para melhor navegação e gestão</p>
+                        
+                        <div class="category-form">
+                            <h3>Adicionar Nova Categoria</h3>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="category-name">Nome da Categoria:</label>
+                                    <input type="text" id="category-name" placeholder="Nome da categoria">
+                                    <div class="input-help">Ex: Eletrônicos, Roupas, Casa</div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="category-color">Cor de Identificação:</label>
+                                    <input type="color" id="category-color" value="#1E88E5">
+                                    <div class="input-help">Cor que identificará a categoria</div>
+                                </div>
+                            </div>
+                            <button id="add-category" class="btn-primary">Criar Categoria</button>
+                        </div>
+                        
+                        <div class="categories-list">
+                            <h3>Categorias do Sistema</h3>
+                            <p class="list-description">Categorias disponíveis para organização dos produtos</p>
+                            <div id="categories-container" class="categories-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vendas -->
+                <div class="tab-content" id="sales-tab">
+                    <div class="admin-section">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Histórico de Vendas
+                        </h2>
+                        <p class="section-description">Acompanhe todo o histórico de vendas e pedidos realizados</p>
+                        
+                        <div class="sales-filters">
+                            <h4>Filtrar Vendas</h4>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="sales-date-start">Data Início:</label>
+                                    <input type="date" id="sales-date-start">
+                                </div>
+                                <div class="input-group">
+                                    <label for="sales-date-end">Data Fim:</label>
+                                    <input type="date" id="sales-date-end">
+                                </div>
+                                <button id="filter-sales" class="btn-primary">Aplicar Filtro</button>
+                            </div>
+                        </div>
+                        
+                        <div class="sales-info">
+                            <div class="sales-summary">
+                                <span>Total de pedidos: <strong id="total-orders">0</strong></span>
+                                <span>Período selecionado: <strong id="selected-period">Todos</strong></span>
+                            </div>
+                        </div>
+                        
+                        <div id="sales-container" class="sales-container"></div>
+                    </div>
+                </div>
+
+                <!-- Promoções -->
+                <div class="tab-content" id="promotions-tab">
+                    <div class="admin-section">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                            Gestão de Promoções
+                        </h2>
+                        <p class="section-description">Crie e gerencie cupons de desconto para impulsionar suas vendas</p>
+                        
+                        <div class="promotion-form">
+                            <h3>Criar Cupom de Desconto</h3>
+                            <p class="form-description">Configure cupons promocionais para atrair mais clientes</p>
+                            
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="coupon-code">Código do Cupom:</label>
+                                    <input type="text" id="coupon-code" placeholder="Ex: PROMO10">
+                                    <div class="input-help">Código que o cliente usará no checkout</div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="coupon-discount">Desconto (%):</label>
+                                    <input type="number" id="coupon-discount" placeholder="10" min="1" max="100">
+                                    <div class="input-help">Percentual de desconto a ser aplicado</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="coupon-uses">Usos Máximos:</label>
+                                    <input type="number" id="coupon-uses" placeholder="Ilimitado" min="1">
+                                    <div class="input-help">Número máximo de vezes que pode ser usado</div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="coupon-expiry">Data de Expiração:</label>
+                                    <input type="date" id="coupon-expiry">
+                                    <div class="input-help">Data limite para uso do cupom</div>
+                                </div>
+                            </div>
+                            <button id="add-coupon" class="btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                                Criar Cupom Promocional
+                            </button>
+                        </div>
+
+                        <div class="coupons-list">
+                            <h3>Cupons Ativos</h3>
+                            <p class="list-description">Cupons de desconto disponíveis para uso</p>
+                            <div id="coupons-container" class="coupons-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Painel Usuário -->
+        <div id="user-panel" class="screen">
+            <header class="panel-header">
+                <div class="header-left">
+                    <div id="user-logo">
+                        <svg width="150" height="40" viewBox="0 0 150 40">
+                            <text x="10" y="25" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E88E5">TeteShop</text>
+                            <text x="90" y="25" font-family="Arial, sans-serif" font-size="12" fill="#43A047">Loja Online</text>
+                        </svg>
+                    </div>
+                    <div class="panel-info">
+                        <span class="info-text">Catálogo de Produtos</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="user-product-search" placeholder="Buscar produtos...">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <button id="cart-toggle" class="btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Meu Carrinho (<span id="cart-count">0</span>)
+                    </button>
+                    <button id="user-logout" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16,17 21,12 16,7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <main class="panel-main">
+                <div class="store-description">
+                    <h2>Bem-vindo à TeteShop!</h2>
+                    <p>Explore nosso catálogo completo de produtos. Encontre o que precisa com facilidade e segurança.</p>
+                </div>
+
+                <div class="user-filters">
+                    <div class="filter-group">
+                        <label for="category-filter">Categoria:</label>
+                        <select id="category-filter">
+                            <option value="">Todas as categorias</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sort-filter">Ordenar por:</label>
+                        <select id="sort-filter">
+                            <option value="name">Nome A-Z</option>
+                            <option value="name-desc">Nome Z-A</option>
+                            <option value="price">Preço Menor</option>
+                            <option value="price-desc">Preço Maior</option>
+                            <option value="stock">Maior Estoque</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="user-section">
+                    <div class="section-header">
+                        <h2>Produtos Disponíveis</h2>
+                        <div class="products-count">
+                            <span id="visible-products-count">0</span> produtos encontrados
+                        </div>
+                    </div>
+                    <div id="user-products-container" class="products-container"></div>
+                </div>
+            </main>
+
+            <!-- Carrinho Lateral -->
+            <div id="cart-sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Meu Carrinho de Compras
+                    </h3>
+                    <button id="close-cart" class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <div class="cart-description">
+                        <p>Revise seus itens antes de finalizar o pedido</p>
+                    </div>
+                    <div id="cart-items" class="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="coupon-section">
+                            <div class="input-group">
+                                <label for="apply-coupon">Aplicar Cupom de Desconto:</label>
+                                <input type="text" id="apply-coupon" placeholder="Digite o código do cupom">
+                                <button id="apply-coupon-btn" class="btn-secondary">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    Aplicar
+                                </button>
+                            </div>
+                            <div id="coupon-message" class="message"></div>
+                        </div>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">0 MZN</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Desconto:</span>
+                            <span id="discount">0 MZN</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total do Pedido:</span>
+                            <span id="total">0 MZN</span>
+                        </div>
+                        <button id="checkout" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                            Finalizar Pedido via WhatsApp
+                        </button>
+                        <div class="checkout-info">
+                            <p>Seu pedido será enviado diretamente para nosso WhatsApp para confirmação e agendamento da entrega.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alert-container"></div>
+
+        <!-- Rodapé -->
+        <footer id="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre o TeteShop</h4>
+                    <p>Sistema inteligente de gestão de vendas desenvolvido para otimizar processos e impulsionar seu negócio.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <p>Precisa de ajuda? Entre em contato conosco:</p>
+                    <p>© 2025 TeteShop — 
+                        <a href="https://wa.me/258869254538" target="_blank">
+                            WhatsApp: +258 869254538
+                        </a>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li>Gestão de Produtos</li>
+                        <li>Controle de Estoque</li>
+                        <li>Vendas e Pedidos</li>
+                        <li>Relatórios em Tempo Real</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
